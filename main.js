@@ -1,5 +1,16 @@
 document.getElementById('ujrakezdes').style.visibility = 'hidden' 
-document.getElementById('mainform').style.display = 'block' 
+
+let felhasznalok = [];
+
+function felhasznaloGyar(felhaszalonev,email)
+{
+    return{
+        felhaszalonev: felhaszalonev,
+        email:email,
+        nyeresSzam:0
+    }
+}
+
 
 let userPoint = 0;
 let computerPoint = 0;
@@ -13,11 +24,12 @@ function adatMentes(){
     try {
         if (!nevEllenorzes(playerName)) throw new Error()
         if (!emailEllenorzes(playerEmail)) throw new Error()
-        document.getElementById('mainform').style.display = 'none' 
     } catch (error) {
         return false
     }
-
+    const felhaszAdat = felhasznaloGyar(playerName,playerEmail)
+    felhasznalok.push(felhaszAdat)
+    console.log("Sikeres", felhasznalok)
 }
 
 function nevEllenorzes(nev){
