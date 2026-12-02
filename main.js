@@ -1,11 +1,17 @@
 document.getElementById('ujrakezdes').style.visibility = 'hidden' 
 
-let felhasznalok = [];
+let felhasznalok = [
+    {
+        felhasznalonev: "szuperadmin",
+        email: "szuperadmin@turr.hu",
+        nyeresSzam: 0
+    },
+];
 
 function felhasznaloGyar(felhaszalonev,email)
 {
     return{
-        felhaszalonev: felhaszalonev,
+        felhasznalonev: felhaszalonev,
         email:email,
         nyeresSzam:0
     }
@@ -16,7 +22,7 @@ let userPoint = 0;
 let computerPoint = 0;
 
 let gyoztek=0;
-let Nev
+let Nev 
 
 function adatMentes(){
     let playerName = document.forms["adatok"]["playerName"].value 
@@ -29,8 +35,10 @@ function adatMentes(){
     }
     const felhaszAdat = felhasznaloGyar(playerName,playerEmail)
     felhasznalok.push(felhaszAdat)
+    document.getElementById("hibaUzenet").innerHTML = "Sikeres regisztráció"
     console.log("Sikeres", felhasznalok)
 }
+
 
 function nevEllenorzes(nev){
     const pattern = /^[a-zA-Z]+$/
@@ -38,6 +46,7 @@ function nevEllenorzes(nev){
         if(nev.length < 7) throw "Túl rövid a név"
         if(nev.length > 21) throw "Túl hosszú a név"
         if(!pattern.test(nev)) throw "Ne tartalmazzon számot"
+        if(letezoNev(nev)) throw "Egy felhasználónévre csak egy fiókot lehet regisztrálni"
     } catch (error) {
         document.getElementById("hibaUzenet").innerHTML = error
         return false
@@ -45,6 +54,17 @@ function nevEllenorzes(nev){
     Nev = nev
     return true
 }
+
+function letezoNev(nev){
+    for (i = 0; i < felhasznalok.length; i++){
+        if (felhasznalok[i].felhasznalonev == nev)
+        {
+            return true
+        }
+    }
+    return false
+}
+
 function emailEllenorzes(email){
     try {
         if(!email.includes('@')) throw "tartalmaznia kell @ karaktert"
@@ -63,6 +83,7 @@ function emailEllenorzes(email){
 
         if(/[\s@]/.test(name)) throw "Nem tartalmazhat szóközt az email"
 
+        if(letezoEmail(email)) throw "Egy email-címre csak egy fiókot lehet regisztrálni"
 
     } catch (error) {
         document.getElementById("hibaUzenet").innerHTML = error
@@ -71,8 +92,16 @@ function emailEllenorzes(email){
     return true
 }
 
-
-
+function letezoEmail(email)
+{
+    for (i = 0; i < felhasznalok.length; i++){
+        if (felhasznalok[i].email == email)
+        {
+            return true
+        }
+    }
+    return false
+}
 
 
 function jatek(userChoice){
@@ -146,4 +175,36 @@ function ujrakezdes(){
     document.getElementById('computerPoints').innerHTML = computerPoint
     gyoztek = 0
     document.getElementById("gepkep").src = ""
+}
+
+function adatEgyeztetes(){
+    let playerName = document.forms["adatok"]["playerName"].value 
+    let playerEmail = document.forms["adatok"]["email"].value 
+
+    let emailletezik;
+    let nevletezik;
+    for (i=0; i < felhasznalok.length; i++)
+    {
+        if (felhasznalok[i].felhasznalonev == playerName)
+        {
+            nevletezik = true
+        }
+        if (felhasznalok[i].email == playerEmail)
+        {
+            emailletezik = true
+        }
+    }
+
+    if(emailletezik & nevletezik)
+    {
+        Nev = playerName
+    }
+    else if(emailletezik & !nevletezik)
+    {
+        document.getElementById('hibaUzenet').innerHTML = "Hibás felhasználó név"
+    }
+    else if(!emailletezik & nevletezik)
+    {
+        document.getElementById('hibaUzenet').innerHTML = "Hibás email cím"
+    }
 }
