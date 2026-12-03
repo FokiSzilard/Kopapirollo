@@ -107,6 +107,8 @@ function letezoEmail(email)
 function jatek(userChoice){
     if(userPoint == 10 || computerPoint == 10){
         gyoztek=1
+        document.getElementById("regisztraciogomb").removeAttribute('disabled')
+        document.getElementById("bejelentkezesgomb").removeAttribute('disabled')
         if (userPoint == 10){
             document.getElementById('vegeredmeny').innerHTML = `Végeredmény: ${Nev} győzött`
         }
@@ -124,6 +126,8 @@ function jatek(userChoice){
     }
     document.getElementById('hibaUzenet').innerHTML = ""
     document.getElementById("jatekHiba").innerHTML = ""
+    document.getElementById("regisztraciogomb").setAttribute('disabled','true')
+    document.getElementById("bejelentkezesgomb").setAttribute('disabled','true')
     let choice = ["ko","papir","ollo"]
     let random = Math.floor(Math.random()*3)
     

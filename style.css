@@ -92,6 +92,13 @@ form input:focus{
     cursor: pointer;
 }
 
+.gomb:disabled{
+      background-color: #cccccc;
+      color: #666666;
+      cursor: not-allowed;
+}
+
+
 .gomb:hover{
     background-color: #39784e;
 }
