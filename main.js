@@ -122,6 +122,7 @@ function jatek(userChoice){
         document.getElementById("jatekHiba").innerHTML = "előbb töltsd ki az ürlapot"
         return
     }
+    document.getElementById('hibaUzenet').innerHTML = ""
     document.getElementById("jatekHiba").innerHTML = ""
     let choice = ["ko","papir","ollo"]
     let random = Math.floor(Math.random()*3)
@@ -198,6 +199,7 @@ function adatEgyeztetes(){
     if(emailletezik & nevletezik)
     {
         Nev = playerName
+        document.getElementById('hibaUzenet').innerHTML = "Sikeres Bejelentkezés!"
     }
     else if(emailletezik & !nevletezik)
     {
@@ -206,5 +208,8 @@ function adatEgyeztetes(){
     else if(!emailletezik & nevletezik)
     {
         document.getElementById('hibaUzenet').innerHTML = "Hibás email cím"
+    }
+    else{
+        document.getElementById('hibaUzenet').innerHTML = "Nem létező felhasználó!" 
     }
 }
