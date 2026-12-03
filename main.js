@@ -22,7 +22,8 @@ let userPoint = 0;
 let computerPoint = 0;
 
 let gyoztek=0;
-let Nev 
+let Nev
+let bejelentkezettPont; 
 
 function adatMentes(){
     let playerName = document.forms["adatok"]["playerName"].value 
@@ -37,6 +38,8 @@ function adatMentes(){
     felhasznalok.push(felhaszAdat)
     document.getElementById("hibaUzenet").innerHTML = "Sikeres regisztráció"
     console.log("Sikeres", felhasznalok)
+    bejelentkezettPont = felhasznalok.find(felhasznalok => felhasznalok.felhasznalonev == Nev).nyeresSzam
+    document.getElementById('pontszam').innerHTML = `pontszámod: ${bejelentkezettPont}` 
 }
 
 
@@ -111,6 +114,8 @@ function jatek(userChoice){
         document.getElementById("bejelentkezesgomb").removeAttribute('disabled')
         if (userPoint == 10){
             document.getElementById('vegeredmeny').innerHTML = `Végeredmény: ${Nev} győzött`
+            bejelentkezettPont++;
+            document.getElementById('pontszam').innerHTML = `pontszámod: ${bejelentkezettPont}` 
         }
         else{
             document.getElementById('vegeredmeny').innerHTML = `Végeredmény: gép győzött`
@@ -204,6 +209,8 @@ function adatEgyeztetes(){
     {
         Nev = playerName
         document.getElementById('hibaUzenet').innerHTML = "Sikeres Bejelentkezés!"
+        bejelentkezettPont = felhasznalok.find(felhasznalok => felhasznalok.felhasznalonev == playerName).nyeresSzam
+        document.getElementById('pontszam').innerHTML = `pontszámod: ${bejelentkezettPont}`     
     }
     else if(emailletezik & !nevletezik)
     {
